@@ -58,7 +58,6 @@ void setup()
 {
   Serial.begin(9600);
   Serial.println("Start");
-  Serial.flush();
   delay(100);
   display.begin();
   display.setRotation(2);
@@ -119,9 +118,6 @@ void loop()
 {
   unsigned long startFrameTime = millis();
   
-  //Serial.print(F("Free RAM: "));
-  //printFreeRam();
-  
   bool b[8];
   for(int i = 0; i < 8; i++) {
     b[7 - i] = !pcf.digitalRead(i); // set each bool to be if the corresponding button is pressed
@@ -137,12 +133,13 @@ void loop()
     if(gameWasDeleted) {
       game = nullptr;
       setGameSelectionText();
+      frameRate = 20;
       bool b[8];
       for(int i = 0; i < 8; i++) {
         b[7 - i] = false;
       }
       buttons.passInputs(b);
-      delay(1000);
+      delay(10);
     }
   } else {//handle main menu calculations
     if(buttons.getButtonWentDown("L")) {
@@ -165,6 +162,7 @@ void loop()
   }
   unsigned long endFrameTime = millis();
   float duration = endFrameTime - startFrameTime;
-  //delay(max(1000 / frameRate - duration, 1));
-  delay(1000 / frameRate);
+  //Serial.println(1000 / frameRate - duration);
+  delay(max(1000 / frameRate - duration, 0));
+  //delay(1000 / frameRate);
 }

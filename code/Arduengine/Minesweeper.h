@@ -16,7 +16,6 @@ class Minesweeper: public AbstractGame {
   public:
     Board board;
     Minesweeper(bool* flag) : AbstractGame(flag) {
-      //name = "sweep";
     }
     void quitGame() {}
     void startGame() {

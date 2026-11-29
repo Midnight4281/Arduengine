@@ -97,7 +97,6 @@ void SnakeGame::moveSnake(int8_t xd, int8_t yd) {
     return;
   } else {
     uint16_t p = board.moveNumericByDir(getHeadPos(), xd, yd);
-    Serial.println(p);
     uint16_t d = 0;
     if(xd == -1 && yd == 0) {
       d = 1;

@@ -21,8 +21,6 @@ class DebugGame : public AbstractGame {
     int8_t yDir;
     uint8_t frameCount = 0;
     DebugGame(bool* flag) : AbstractGame(flag) {
-      name = getName();
-      frameRate = 20;
     }
 
     void quitGame() {

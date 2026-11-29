@@ -10,7 +10,6 @@ class TestGame : public AbstractGame {
     int y = 0;
   public:
     TestGame(bool* flag) : AbstractGame(flag) {
-      name = getName();
     }
     uint8_t turns = 0;
     uint8_t selectedTile = 0; 

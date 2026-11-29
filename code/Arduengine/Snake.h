@@ -21,7 +21,6 @@ class SnakeGame : public AbstractGame {
     int8_t yDir;
     uint8_t frameCount = 0;
     SnakeGame(bool* flag) : AbstractGame(flag) {
-      frameRate = 20;
     }
 
     void quitGame() {
@@ -33,6 +32,9 @@ class SnakeGame : public AbstractGame {
     }
     String getName() override{
       return "snake";
+    }
+    uint8_t getFrameRate() override {
+      return 60;
     }
     static String getDisplayName() {
       return "Snake";
